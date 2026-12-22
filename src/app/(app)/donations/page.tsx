@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PlusIcon, UserIcon } from "lucide-react";
+import { DownloadIcon, PlusIcon, UserIcon } from "lucide-react";
 
 import { listDonations } from "@/app/actions/donations";
 import { PageBreadcrumb } from "@/components/app-shell/page-breadcrumb";
@@ -24,8 +24,8 @@ export default async function DonationsPage() {
       <PageBreadcrumb
         items={[{ label: "Dashboard", href: "/" }, { label: "Donations" }]}
       />
-      <div className="flex items-start justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-40 flex-1">
           <h1 className="font-serif text-2xl font-medium tracking-tight text-foreground">
             Donations
           </h1>
@@ -37,10 +37,23 @@ export default async function DonationsPage() {
                 }`}
           </p>
         </div>
-        <Button className="h-9" render={<Link href="/donations/new" />}>
-          <PlusIcon />
-          Add
-        </Button>
+        {/* Drops below the heading when a narrow screen can't fit both. */}
+        <div className="ml-auto flex gap-2">
+          {rows.length > 0 ? (
+            <Button
+              variant="outline"
+              className="h-9"
+              render={<a href="/api/export/donations" download />}
+            >
+              <DownloadIcon />
+              Export CSV
+            </Button>
+          ) : null}
+          <Button className="h-9" render={<Link href="/donations/new" />}>
+            <PlusIcon />
+            Add
+          </Button>
+        </div>
       </div>
 
       {rows.length > 0 ? (
